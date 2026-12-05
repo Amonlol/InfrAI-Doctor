@@ -24,7 +24,7 @@ services:
   # This project uses official Docker Hub image which merges them into a single deployment
   # thus making the second "service" block absolete
   floci-ui:
-    image: floci/floci-ui:0.7.0
+    image: floci/floci-ui:0.10.0
     ports:
       - "4500:4500"
     depends_on:
@@ -91,7 +91,7 @@ services:
       retries: 10
 
   floci-seed:
-    image: alpine/curl:8.22.0
+    image: alpine/curl:8.14.1
     profiles: ["multicloud"]
     command: ["/bin/sh", "/etc/floci/init/seed-clouds.sh"]
     volumes:

@@ -8,7 +8,7 @@ resource "aws_instance" "listener_server" {
   ami                    = "ami-12345678" # Floci EC2 placeholder
   instance_type          = "t2.micro"
   subnet_id              = aws_subnet.main_subnet.id
-  vpc_security_group_ids = [aws_security_group.allow_all.id]
+  vpc_security_group_ids = [aws_security_group.no_ingress_sg.id]
   user_data              = <<-EOF
                             #!/bin/bash
                             yum update -y && yum install -y nc
